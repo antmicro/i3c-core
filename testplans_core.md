@@ -2086,6 +2086,21 @@ Perform the ENTDAA procedure, inject parity errors to offered addresses.
 Validate no address with a parity error was assigned.
 Disable parity checking and validate that addresses are assigned despite the error.
 
+### `ccc_nack_direct_static_addr`
+
+Test: [ccc_nack_direct_static_addr](https://github.com/antmicro/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_ccc.py)
+
+Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform SETDASA to assign dynamic addresses to both targets, ensure that address
+assignment was ACKed.
+Perform SETDASA again with the same addresses, ensure that the second SETDASA CCC
+was NACKed by both targets.
+Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform direct GETBCR CCCs to the dynamic addresses of the main and virtual target,
+ensure that these CCCs are ACKed.
+
 
 # CSR access check
 
